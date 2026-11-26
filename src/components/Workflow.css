@@ -1,0 +1,212 @@
+.stepper-track {
+  background: #ffffff;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem 1rem;
+  margin-bottom: 2.5rem;
+  box-shadow: var(--shadow-md);
+  overflow-x: auto;
+}
+
+.stepper-horizontal {
+  display: flex;
+  align-items: center;
+  min-width: 800px;
+  justify-content: space-between;
+  position: relative;
+}
+
+.stepper-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  transition: all var(--transition-fast);
+}
+
+.stepper-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  border: 2px solid var(--border-medium);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.stepper-node:hover .stepper-circle {
+  border-color: var(--blue-500);
+  color: var(--blue-600);
+  transform: scale(1.05);
+}
+
+.stepper-node.current .stepper-circle {
+  background: var(--blue-600);
+  border-color: var(--blue-600);
+  color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+}
+
+.stepper-node.completed .stepper-circle {
+  background: #ecfdf5;
+  border-color: #10b981;
+  color: #059669;
+}
+
+.stepper-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.stepper-step-num {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.stepper-node.current .stepper-step-num {
+  color: var(--blue-600);
+}
+
+.stepper-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--navy-800);
+  max-width: 110px;
+  line-height: 1.25;
+}
+
+/* Step Spotlight Card */
+.step-spotlight {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  box-shadow: var(--shadow-lg);
+}
+
+@media (min-width: 1024px) {
+  .step-spotlight {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+  }
+}
+
+.spotlight-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.spotlight-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.spotlight-step-tag {
+  background: var(--blue-50);
+  color: var(--blue-600);
+  border: 1px solid var(--blue-100);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+}
+
+.spotlight-actor-pill {
+  background: #f1f5f9;
+  color: var(--navy-700);
+  border: 1px solid var(--border-light);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+}
+
+.spotlight-protocol-pill {
+  background: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+}
+
+.spotlight-title {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--navy-900);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+}
+
+.spotlight-desc {
+  font-size: 1.02rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.spotlight-nav-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+/* Right Visualizer Box */
+.step-flow-visualizer {
+  background: #090d16;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+}
+
+.visualizer-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: #0f172a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.visualizer-body {
+  padding: 1.5rem;
+}
+
+.vis-code-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #38bdf8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+}
+
+.vis-code-snippet code {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: #e2e8f0;
+  white-space: pre-wrap;
+  display: block;
+  line-height: 1.6;
+}
